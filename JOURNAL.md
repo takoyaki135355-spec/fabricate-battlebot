@@ -45,6 +45,7 @@ I'll continue my list of stuff to get now.
     - 21mmx24.7mm
 - [Switch](https://shopee.com.my/Rocker-Switch-2-Pin-10mm-x-15mm-On-Off-Switch-i.1165814930.25826379984?extraParams=%7B%22display_model_id%22%3A250707104705%2C%22model_selection_logic%22%3A3%7D&image_ids=sg-11134201-7rd4b-luhxg9p3yhcq67)
     - 10mmx15mm
+    ![Switch image](https://cdn.hackclub.com/01a1ce28-b466-75a8-bdcb-f241a2e2d420/2026-11-12_12-58-04.png)
 - [Power Distribution Board](https://shopee.com.my/Matek-Mini-Power-Hub-Power-Distribution-Board-PDB-with-BEC-5V-12V-for-FPV-i.53025383.1067939439)
     - no listed size
 
@@ -122,8 +123,8 @@ learn.onshape.com apparently has some usefull tutorials I'll check out
 nvm they're all bad
 ill just use what i know from freecad, i hope i wont get too lost
 
-in the middle of some models
-
+in the middle of some models but i finished a motor model
+![image](https://cdn.hackclub.com/01a21c20-4228-7c1c-849a-60aaec6b90e2/paste-1795768204227.png)
 **Total time spent: 5h**
 
 ## November 17th, 2026: Day 5
@@ -259,8 +260,22 @@ its about 18mm to the ground from the bottom of the chassis, since my wheels are
 
 ![image](https://cdn.hackclub.com/01a216b3-56ad-74e1-bc13-89e4558b603e/paste-1795677178246.png)
 
-i renamed PARTLIST.md to BOM.md
+i renamed PARTLIST.md to Parts.md 
+creaded BOM.csv
 now ill make a full assembly to export as a .step
+the assembly needs to include electronics so ill model those and put them in now
 done
 
 **Total time spent: 1h**
+
+## December 3, 2026: Day 13
+
+got code done for the esp32!!
+you'll find it at `code.ino`
+lowk a vibe
+![image](https://cdn.hackclub.com/01a23ba8-ee39-711b-9f2f-d4eb867683ee/IMG_20261203_192346.jpg)
+![image](https://cdn.hackclub.com/01a23ba9-e81f-7989-a608-f8a57880211f/paste-1796297319263.png)
+![image](https://cdn.hackclub.com/01a23baa-f184-7c47-9144-6940da0ca3dc/Screenshot_2026-12-03-19-29-05-544_org.mozilla.firefox.jpg)
+
+
+**Total time spent: 3h**
