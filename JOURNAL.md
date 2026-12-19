@@ -3,7 +3,7 @@ title: "Battle Bot - (The Ultra Destroyer 3000)"
 github: "https://github.com/takoyaki135355-spec/fabricate-battlebot"
 description: "I'm building a battle bot for the first time to explore hardware engineering and design."
 created_at: "2026-11-10"
-total_time: "43h"
+total_time: "44.5h"
 ---
 
 ## November 10th, 2026: The Start
