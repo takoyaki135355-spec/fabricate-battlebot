@@ -26,6 +26,8 @@ const unsigned long FAILSAFE_TIMEOUT = 300;
 int currentLeft = 0;    // -255 to +255
 int currentRight = 0;   // -255 to +255
 bool weaponActive = false;
+bool rearmed = false;  // Explicit re-arm required after disconnect/timeout —
+                       // drives and weapon stay off until a deliberate handshake.
 
 AsyncWebServer server(80);
 AsyncWebSocket ws("/ws");
@@ -591,6 +593,9 @@ function sendState() {
 
 function toggleWeapon() {
   weaponOn = !weaponOn;
+  // Arm the bot: when weapons are turned on, also re-arm drive controls
+  // so motion can resume after a disconnect/timeout handshake.
+  rearmed = weaponOn;
   sendState();
 }
 
@@ -707,10 +712,9 @@ if (mobileMode) {
   setupSlider('track-r', 'thumb-r', 'fill-r', () => rightVal, v => { rightVal = v; });
 }
 
-// Resend while a control is held so the robot's failsafe doesn't trip
-setInterval(() => {
-  if (activeKeys.size > 0 || leftVal !== 0 || rightVal !== 0) sendState();
-}, 100);
+// Failsafe: immediate zero-output on disconnect/timeout/parse error.
+// No "hold last command" latch — motors and weapon snap to zero
+// if no valid packet is received within the timeout threshold.
 
 updateHUD();
 </script>
@@ -782,9 +786,17 @@ void handleWebSocketMessage(void *arg, uint8_t *data, size_t len) {
     int pctR = constrain(parseIntField(msg, "r", 0), -100, 100);
     int wVal = parseIntField(msg, "w", weaponActive ? 1 : 0);
 
-    currentLeft  = map(pctL, -100, 100, -MAX_DRIVE_PWM, MAX_DRIVE_PWM);
-    currentRight = map(pctR, -100, 100, -MAX_DRIVE_PWM, MAX_DRIVE_PWM);
-    weaponActive = (wVal != 0);
+    // Only apply controls if explicitly rearmed after reconnect.
+    // This prevents prior motion from resuming automatically after a disconnect/timeout.
+    if (rearmed) {
+      currentLeft  = map(pctL, -100, 100, -MAX_DRIVE_PWM, MAX_DRIVE_PWM);
+      currentRight = map(pctR, -100, 100, -MAX_DRIVE_PWM, MAX_DRIVE_PWM);
+      weaponActive = (wVal != 0);
+    } else {
+      // Keep outputs at zero until explicit handshake.
+      currentLeft = 0;
+      currentRight = 0;
+    }
 
     applyOutputs();
   }
@@ -795,6 +807,7 @@ void onEvent(AsyncWebSocket *server, AsyncWebSocketClient *client, AwsEventType 
     handleWebSocketMessage(arg, data, len);
   } else if (type == WS_EVT_DISCONNECT) {
     weaponActive = false;
+    rearmed = false;
     stopAll();
   }
 }
@@ -828,10 +841,14 @@ void loop() {
   ws.cleanupClients();
 
   if (millis() - lastCommandTime > FAILSAFE_TIMEOUT) {
-    // Cuts drive motors on signal loss while preserving weapon state unless disconnected
+    // Immediate zero-output failsafe: drive motors and weapon both snap to neutral/off.
+    // This triggers on heartbeat timeout, disconnect, parse error, or invalid packet.
     currentLeft = 0;
     currentRight = 0;
     setSingleMotor(LEFT_IN1, LEFT_IN2, 0);
     setSingleMotor(RIGHT_IN1, RIGHT_IN2, 0);
+    analogWrite(WEAPON1_PWM, 0);
+    analogWrite(WEAPON2_PWM, 0);
+    weaponActive = false;
   }
 }

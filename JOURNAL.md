@@ -279,3 +279,21 @@ lowk a vibe
 
 
 **Total time spent: 3h**
+
+## December 19, 2026: Resubmitting 
+
+I spent two weeks waiting for it to get approved and it did, but my grant got cancelled and my project got sent back a few days later. 
+
+This is because of the practicality of the bot in a battlebot tournament.
+
+To be clear, I did not intend for this bot to truly enter a tournament and I do not fight bots nor do I watch battlebot competitions. I have had AI fix my code to immediately stop motor output on controller disconnect for safety as well as create RESUBMISSION.md to document all changes and specify in the README that this bot is not intended for combat.
+
+
+![image](https://cdn.hackclub.com/01a28ddb-f07c-748d-9a5a-a6e39f32f61c/paste-1797676328781.png)
+
+
+If this still doesn't pass as a battlebot, I would like for the reviewer to accept it as a web based remote controlled toy, and I will change everything related to a battlebot in fabricate and on github.
+
+Merry Christmas
+
+**Total time spent: 1.5h**
